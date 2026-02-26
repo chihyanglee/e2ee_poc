@@ -81,9 +81,36 @@ The backend server will run on `http://localhost:3001` by default.
 
 The frontend application will be available at `http://localhost:5173` by default.
 
-## Encryption Implementation
+## Encryption Flow
 
-The application uses a hybrid encryption system:
+```mermaid
+sequenceDiagram
+    participant F as Frontend (Browser)
+    participant B as Backend (Express)
+
+    Note over B: Holds RSA key pair in keys/
+
+    rect rgb(235, 245, 255)
+        Note over F,B: Phase 1 — Key Exchange
+        F->>B: GET /public-key
+        B-->>F: RSA public key (PEM)
+        F->>F: Generate AES-256 key (Web Crypto API)
+        F->>F: Encrypt AES key with RSA-OAEP-SHA256
+        F->>B: POST /aes-key { encryptedKey: base64 }
+        B->>B: Decrypt AES key with RSA private key
+        B->>B: Store AES key in memory
+    end
+
+    rect rgb(235, 255, 235)
+        Note over F,B: Phase 2 — Secure Messaging
+        F->>F: Encrypt message with AES-256-CBC + random IV
+        F->>B: POST /secure-message { data: base64, iv: base64 }
+        B->>B: Decrypt message with AES key + IV
+        B->>B: Encrypt reply with AES-256-CBC + new random IV
+        B-->>F: { data: base64, iv: base64 }
+        F->>F: Decrypt reply with AES key + IV
+    end
+```
 
 ### RSA Encryption
 
