@@ -35,7 +35,7 @@ The application implements a secure messaging system where:
 ## Prerequisites
 
 - Node.js (v14 or higher)
-- npm (v6 or higher)
+- pnpm (v10 or higher)
 
 ## Setup and Running
 
@@ -50,7 +50,7 @@ The application implements a secure messaging system where:
 2. Install dependencies:
 
    ```bash
-   npm install
+   pnpm install
    ```
 
 3. Start the server:
@@ -71,12 +71,12 @@ The backend server will run on `http://localhost:3001` by default.
 2. Install dependencies:
 
    ```bash
-   npm install
+   pnpm install
    ```
 
 3. Start the development server:
    ```bash
-   npm run dev
+   pnpm dev
    ```
 
 The frontend application will be available at `http://localhost:5173` by default.
@@ -155,7 +155,7 @@ POST http://localhost:3001/secure-message
    cd backend && node server.js
 
    # Terminal 2 (Frontend)
-   cd frontend && npm run dev
+   cd frontend && pnpm run dev
    ```
 
 2. Open the application in a browser

@@ -116,7 +116,7 @@ The server uses RSA asymmetric encryption:
 1. Install dependencies:
 
    ```bash
-   npm install
+   pnpm install
    ```
 
 2. Start the server:

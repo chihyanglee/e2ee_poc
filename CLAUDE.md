@@ -10,16 +10,16 @@ End-to-end encryption proof-of-concept using hybrid RSA + AES encryption between
 
 ### Backend
 ```bash
-cd backend && npm install       # Install dependencies
-cd backend && node server.js    # Start server on :3001
+cd backend && pnpm install       # Install dependencies
+cd backend && node server.js     # Start server on :3001
 ```
 
 ### Frontend
 ```bash
-cd frontend && npm install      # Install dependencies
-cd frontend && npm run dev      # Vite dev server on :5173
-cd frontend && npm run build    # Production build to dist/
-cd frontend && npm run lint     # ESLint
+cd frontend && pnpm install      # Install dependencies
+cd frontend && pnpm dev          # Vite dev server on :5173
+cd frontend && pnpm build        # Production build to dist/
+cd frontend && pnpm lint         # ESLint
 ```
 
 Both servers must be running simultaneously for the app to work.
